@@ -8,19 +8,65 @@ import {
   getPricingModel,
 } from "./format";
 
-const DARK_ACCENTS: Record<ThemeSeed, { primary: string; secondary: string; tertiary: string }> = {
-  cyan: { primary: "#6ae2f5", secondary: "#a8cde8", tertiary: "#d4baff" },
-  blue: { primary: "#a8c7fa", secondary: "#7fd6c2", tertiary: "#f2b8b5" },
-  amber: { primary: "#ffb876", secondary: "#9fd3c7", tertiary: "#d8bdf2" },
-  emerald: { primary: "#6ee7b7", secondary: "#89cff0", tertiary: "#f5c384" },
+const DARK_ACCENTS: Record<ThemeSeed, { primary: string; secondary: string; tertiary: string; bgOuter: string; bgCard: string; bgTile: string }> = {
+  codex: {
+    primary: "#10a37f",
+    secondary: "#60a5fa",
+    tertiary: "#a3e635",
+    bgOuter: "#0b0c0e",
+    bgCard: "#15181c",
+    bgTile: "#1c2026",
+  },
+  claude: {
+    primary: "#e07a57",
+    secondary: "#d4b483",
+    tertiary: "#9dc09d",
+    bgOuter: "#171513",
+    bgCard: "#23201c",
+    bgTile: "#2c2823",
+  },
+  antigravity: {
+    primary: "#6ea8fe",
+    secondary: "#5eead4",
+    tertiary: "#c4b5fd",
+    bgOuter: "#0c0f17",
+    bgCard: "#151a27",
+    bgTile: "#1c2334",
+  },
 };
 
-const LIGHT_ACCENTS: Record<ThemeSeed, { primary: string; secondary: string; tertiary: string }> = {
-  cyan: { primary: "#006876", secondary: "#2b6285", tertiary: "#674ea7" },
-  blue: { primary: "#1a56db", secondary: "#0f766e", tertiary: "#a63d40" },
-  amber: { primary: "#9c5200", secondary: "#1e6b5e", tertiary: "#6a4c93" },
-  emerald: { primary: "#047857", secondary: "#156594", tertiary: "#9a5b13" },
+const LIGHT_ACCENTS: Record<ThemeSeed, { primary: string; secondary: string; tertiary: string; bgOuter: string; bgCard: string; bgTile: string }> = {
+  codex: {
+    primary: "#0d8c6d",
+    secondary: "#2563eb",
+    tertiary: "#4d7c0f",
+    bgOuter: "#eceff4",
+    bgCard: "#ffffff",
+    bgTile: "#f4f6f9",
+  },
+  claude: {
+    primary: "#c96442",
+    secondary: "#8c6a3b",
+    tertiary: "#487350",
+    bgOuter: "#f2ede2",
+    bgCard: "#fcfaf5",
+    bgTile: "#f2ece0",
+  },
+  antigravity: {
+    primary: "#2563eb",
+    secondary: "#0d9488",
+    tertiary: "#7c3aed",
+    bgOuter: "#eef2fa",
+    bgCard: "#ffffff",
+    bgTile: "#f3f6fd",
+  },
 };
+
+function resolveTheme(seed?: string): ThemeSeed {
+  if (seed === "codex" || seed === "emerald") return "codex";
+  if (seed === "claude" || seed === "amber") return "claude";
+  return "antigravity";
+}
 
 function roundRectPath(
   ctx: CanvasRenderingContext2D,
@@ -47,21 +93,26 @@ export function renderCarbonReceipt(
   if (!ctx) return;
 
   const isLight = snap.settings.theme_mode === "light";
-  const accent = (isLight ? LIGHT_ACCENTS : DARK_ACCENTS)[snap.settings.theme_seed] ??
-    (isLight ? LIGHT_ACCENTS.cyan : DARK_ACCENTS.cyan);
+  const themeKey = resolveTheme(snap.settings.theme_seed);
+  const accent = (isLight ? LIGHT_ACCENTS : DARK_ACCENTS)[themeKey];
 
-  const bgOuter = isLight ? "#eef1f8" : "#101014";
-  const bgCard = isLight ? "#ffffff" : "#191920";
-  const borderCard = isLight ? "#cfd5e4" : "#343444";
-  const bgTile = isLight ? "#f4f6fb" : "#21212b";
-  const bgTrackCard = isLight ? "#f0f2f8" : "#14141b";
-  const bgBarTrack = isLight ? "#dbe0ec" : "#2b2b38";
+  const bgOuter = accent.bgOuter;
+  const bgCard = accent.bgCard;
+  const bgTile = accent.bgTile;
+  const bgTrackCard = isLight ? bgOuter : "#101216";
+  const bgBarTrack = isLight ? "#dbe0ec" : "#2b2f3a";
   const fgTitle = isLight ? "#181a21" : "#ece9f2";
   const fgMuted = isLight ? "#5a5f72" : "#9d99ab";
   const fgSub = isLight ? "#44495a" : "#b8b4c4";
   const fgSuccess = isLight ? "#0d7a45" : "#7ee2a8";
   const fgErr = isLight ? "#ba1a1a" : "#ffb4ab";
   const fgWarn = isLight ? "#a66900" : "#ffcf70";
+  const titleFont =
+    themeKey === "claude"
+      ? "700 36px 'Newsreader Variable', Georgia, serif"
+      : themeKey === "codex"
+        ? "700 34px 'IBM Plex Mono', 'Inter Variable', monospace"
+        : "700 36px 'Space Grotesk Variable', 'Inter Variable', sans-serif";
 
   const pricing = getPricingModel(
     snap.settings.pricing_model,
@@ -88,13 +139,15 @@ export function renderCarbonReceipt(
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, W, H);
 
-  // Outer M3 Card Frame
+  // Outer Borderless Soft-Shadow Card Frame
+  ctx.save();
+  ctx.shadowColor = isLight ? "rgba(15, 23, 42, 0.10)" : "rgba(0, 0, 0, 0.55)";
+  ctx.shadowBlur = 32;
+  ctx.shadowOffsetY = 10;
   roundRectPath(ctx, 36, 36, W - 72, H - 72, 34);
   ctx.fillStyle = bgCard;
   ctx.fill();
-  ctx.strokeStyle = borderCard;
-  ctx.lineWidth = 2;
-  ctx.stroke();
+  ctx.restore();
 
   // 2. Header Row
   ctx.fillStyle = accent.primary;
@@ -102,7 +155,7 @@ export function renderCarbonReceipt(
   ctx.fillText("CARBON COMPUTE INVOICE // ZERO-OCR TELEMETRY", 74, 92);
 
   ctx.fillStyle = fgTitle;
-  ctx.font = "700 36px 'Inter Variable', 'Microsoft YaHei UI', sans-serif";
+  ctx.font = titleFont;
   ctx.fillText("Human Token Tracker", 74, 140);
 
   // Status badge pill
@@ -132,13 +185,10 @@ export function renderCarbonReceipt(
     174
   );
 
-  // Divider
-  ctx.strokeStyle = borderCard;
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(74, 200);
-  ctx.lineTo(W - 74, 200);
-  ctx.stroke();
+  // Soft spacing instead of hard divider line
+  ctx.fillStyle = bgTile;
+  roundRectPath(ctx, 74, 196, W - 148, 3, 2);
+  ctx.fill();
 
   // 3. Hero KPI 2x2 Grid
   const kpis = [

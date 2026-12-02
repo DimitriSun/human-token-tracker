@@ -18,12 +18,41 @@ interface SettingsSheetProps {
   onResetToday: () => Promise<void>;
 }
 
-const SEEDS: { id: ThemeSeed; label: string; swatch: string }[] = [
-  { id: "cyan", label: "Cyan Console", swatch: "#6ae2f5" },
-  { id: "blue", label: "Material Blue", swatch: "#a8c7fa" },
-  { id: "amber", label: "Claude Amber", swatch: "#ffb876" },
-  { id: "emerald", label: "Emerald Grid", swatch: "#6ee7b7" },
+const THEMES: {
+  id: ThemeSeed;
+  label: string;
+  desc: string;
+  swatch: string;
+  fontSample: string;
+}[] = [
+  {
+    id: "codex",
+    label: "Codex",
+    desc: "IBM Plex Mono · 极简工程暗黑/高亮",
+    swatch: "#10a37f",
+    fontSample: "0xCODEX",
+  },
+  {
+    id: "claude",
+    label: "Claude",
+    desc: "Newsreader 衬线 · 暖陶土与羊皮纸",
+    swatch: "#d97757",
+    fontSample: "Editorial",
+  },
+  {
+    id: "antigravity",
+    label: "Antigravity",
+    desc: "Space Grotesk · 未来深空光晕",
+    swatch: "#6ea8fe",
+    fontSample: "AGY 2.0",
+  },
 ];
+
+function normalizeSeed(seed?: string): ThemeSeed {
+  if (seed === "codex" || seed === "emerald") return "codex";
+  if (seed === "claude" || seed === "amber") return "claude";
+  return "antigravity";
+}
 
 export const SettingsSheet: React.FC<SettingsSheetProps> = ({
   open,
@@ -144,7 +173,7 @@ export const SettingsSheet: React.FC<SettingsSheetProps> = ({
           {/* Appearance: Light / Dark + Dynamic Seed */}
           <section className="space-y-3">
             <h3 className="text-xs font-mono-num uppercase tracking-wider text-[var(--md-sys-color-primary)]">
-              Appearance · Material 3
+              Workspace Theme
             </h3>
 
             {/* Light / Dark Segmented Control */}
@@ -162,13 +191,14 @@ export const SettingsSheet: React.FC<SettingsSheetProps> = ({
                     type="button"
                     onClick={() => {
                       setDraft((prev) => ({ ...prev, theme_mode: m.id }));
-                      previewTheme(m.id, draft.theme_seed);
+                      previewTheme(m.id, normalizeSeed(draft.theme_seed));
                     }}
-                    className={`m3-btn py-2.5 text-xs border ${
+                    className={`m3-btn py-2.5 text-xs ${
                       active
-                        ? "bg-[var(--md-sys-color-primary-container)] text-[var(--md-sys-color-on-primary-container)] border-[var(--md-sys-color-primary)]/50 font-semibold"
-                        : "bg-[var(--md-sys-color-surface-container-low)] text-[var(--md-sys-color-on-surface-variant)] border-[var(--md-sys-color-outline-variant)]"
+                        ? "bg-[var(--md-sys-color-primary-container)] text-[var(--md-sys-color-on-primary-container)] font-semibold"
+                        : "bg-[var(--md-sys-color-surface-container-low)] text-[var(--md-sys-color-on-surface-variant)]"
                     }`}
+                    style={{ boxShadow: "var(--card-shadow)" }}
                   >
                     <MaterialIcon name={m.icon} size={16} />
                     <span>{m.label}</span>
@@ -177,29 +207,38 @@ export const SettingsSheet: React.FC<SettingsSheetProps> = ({
               })}
             </div>
 
-            {/* Dynamic Seed Swatches */}
-            <div className="grid grid-cols-2 gap-2.5">
-              {SEEDS.map((s) => {
-                const active = draft.theme_seed === s.id;
+            {/* AI Workspace Themes */}
+            <div className="space-y-2">
+              {THEMES.map((t) => {
+                const active = normalizeSeed(draft.theme_seed) === t.id;
                 return (
                   <button
-                    key={s.id}
+                    key={t.id}
                     type="button"
                     onClick={() => {
-                      setDraft((prev) => ({ ...prev, theme_seed: s.id }));
-                      previewTheme(draft.theme_mode ?? "dark", s.id);
+                      setDraft((prev) => ({ ...prev, theme_seed: t.id }));
+                      previewTheme(draft.theme_mode ?? "dark", t.id);
                     }}
-                    className={`m3-btn justify-start px-3.5 py-2.5 rounded-2xl text-xs border ${
+                    className={`m3-btn w-full justify-between px-4 py-3 rounded-2xl text-left ${
                       active
-                        ? "bg-[var(--md-sys-color-primary-container)] text-[var(--md-sys-color-on-primary-container)] border-[var(--md-sys-color-primary)]/60 font-semibold"
-                        : "bg-[var(--md-sys-color-surface-container-low)] text-[var(--md-sys-color-on-surface)] border-[var(--md-sys-color-outline-variant)]"
+                        ? "bg-[var(--md-sys-color-primary-container)] text-[var(--md-sys-color-on-primary-container)] font-semibold"
+                        : "bg-[var(--md-sys-color-surface-container-low)] text-[var(--md-sys-color-on-surface)]"
                     }`}
+                    style={{ boxShadow: "var(--card-shadow)" }}
                   >
-                    <span
-                      className="w-3.5 h-3.5 rounded-full shrink-0 border border-black/15"
-                      style={{ backgroundColor: s.swatch }}
-                    />
-                    <span>{s.label}</span>
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span
+                        className="w-3.5 h-3.5 rounded-full shrink-0"
+                        style={{ backgroundColor: t.swatch }}
+                      />
+                      <div className="min-w-0">
+                        <div className="text-xs font-semibold">{t.label} 外观</div>
+                        <div className="text-[11px] opacity-75 truncate">{t.desc}</div>
+                      </div>
+                    </div>
+                    <span className="text-[11px] font-mono-num opacity-80 shrink-0">
+                      {t.fontSample}
+                    </span>
                   </button>
                 );
               })}

@@ -127,7 +127,7 @@ export const KpiGrid: React.FC<KpiGridProps> = ({ snapshot, onChangePricing }) =
             value={pricing.id}
             onChange={(e) => onChangePricing(e.target.value as PricingModelId)}
             aria-label="参照模型费率"
-            className="text-[11px] font-mono-num bg-[var(--md-sys-color-surface-container-highest)] text-[var(--md-sys-color-on-surface)] rounded-full px-2 py-0.5 border border-[var(--md-sys-color-outline-variant)] outline-none cursor-pointer max-w-full"
+            className="text-[11px] font-mono-num bg-[var(--md-sys-color-surface-container-high)] text-[var(--md-sys-color-on-surface)] rounded-full px-2.5 py-0.5 outline-none cursor-pointer max-w-full"
           >
             {allModels.map((m) => (
               <option

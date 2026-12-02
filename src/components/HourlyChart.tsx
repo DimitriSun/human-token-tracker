@@ -80,7 +80,7 @@ export const HourlyChart: React.FC<HourlyChartProps> = ({ hourly }) => {
       </div>
 
       {/* Buffered Hover Readout Bar */}
-      <div className="h-6 flex items-center justify-between text-[11px] font-mono-num px-3 rounded-full bg-[var(--md-sys-color-surface-container-lowest)] border border-[var(--md-sys-color-outline-variant)]/40 transition-colors duration-200">
+      <div className="h-6 flex items-center justify-between text-[11px] font-mono-num px-3 rounded-full bg-[var(--md-sys-color-surface-container-highest)]/70 transition-colors duration-200">
         {hovered ? (
           <>
             <span className="text-[var(--md-sys-color-on-surface)] font-semibold">

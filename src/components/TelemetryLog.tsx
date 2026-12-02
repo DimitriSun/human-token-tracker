@@ -35,7 +35,7 @@ export const TelemetryLog: React.FC<TelemetryLogProps> = ({ logs, compact = fals
       </div>
 
       <div
-        className={`rounded-2xl bg-[var(--md-sys-color-surface-container-lowest)] border border-[var(--md-sys-color-outline-variant)]/50 p-3 font-mono-num text-[11.5px] overflow-y-auto space-y-1.5 ${
+        className={`rounded-2xl bg-[var(--md-sys-color-surface-container-lowest)] p-3 font-mono-num text-[11.5px] overflow-y-auto space-y-1.5 ${
           compact ? "max-h-44" : "max-h-[420px]"
         }`}
       >

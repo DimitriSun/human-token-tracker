@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useTelemetry } from "./hooks/useTelemetry";
 import { formatUptime, getCarbonDiagnosis } from "./lib/format";
+import type { ThemeSeed } from "./types/telemetry";
 import { MaterialIcon } from "./components/MaterialIcon";
 import { QuotaCard } from "./components/QuotaCard";
 import { KpiGrid } from "./components/KpiGrid";
@@ -18,6 +19,18 @@ import appIconUrl from "./assets/app-icon.png";
 
 type NavTab = "overview" | "summary" | "reset" | "stream";
 
+const THEME_OPTIONS: { id: ThemeSeed; label: string }[] = [
+  { id: "codex", label: "Codex" },
+  { id: "claude", label: "Claude" },
+  { id: "antigravity", label: "Antigravity" },
+];
+
+function resolveSeed(seed?: string): ThemeSeed {
+  if (seed === "codex" || seed === "emerald") return "codex";
+  if (seed === "claude" || seed === "amber") return "claude";
+  return "antigravity";
+}
+
 export const App: React.FC = () => {
   const {
     snapshot,
@@ -33,6 +46,16 @@ export const App: React.FC = () => {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const [debugOpen, setDebugOpen] = useState(false);
+  const [claudeMailOpen, setClaudeMailOpen] = useState(false);
+  const mailTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (mailTimerRef.current !== null) {
+        window.clearTimeout(mailTimerRef.current);
+      }
+    };
+  }, []);
 
   if (loading || !snapshot) {
     return (
@@ -45,6 +68,7 @@ export const App: React.FC = () => {
   const { settings, status } = snapshot;
   const powerSave = settings.power_save_motion;
   const isLight = settings.theme_mode === "light";
+  const activeTheme = resolveSeed(settings.theme_seed);
 
   const statusStyle: Record<
     string,
@@ -88,10 +112,29 @@ export const App: React.FC = () => {
     saveSettings({ ...settings, theme_mode: nextMode });
   };
 
+  const switchTheme = (nextTheme: ThemeSeed) => {
+    saveSettings({ ...settings, theme_seed: nextTheme });
+  };
+
+  const handleAfterQuotaReset = () => {
+    if (activeTheme !== "claude") return;
+    if (mailTimerRef.current !== null) {
+      window.clearTimeout(mailTimerRef.current);
+    }
+    setClaudeMailOpen(true);
+    mailTimerRef.current = window.setTimeout(() => {
+      setClaudeMailOpen(false);
+      mailTimerRef.current = null;
+    }, 7500);
+  };
+
   return (
     <div className="h-screen w-screen flex overflow-hidden bg-[var(--md-sys-color-surface)] text-[var(--md-sys-color-on-surface)] transition-colors duration-200">
-      {/* Material Design 3 Navigation Rail */}
-      <nav className="w-[82px] shrink-0 bg-[var(--md-sys-color-surface-container)] border-r border-[var(--md-sys-color-outline-variant)]/60 flex flex-col items-center py-4 justify-between select-none">
+      {/* Borderless Tonal Navigation Rail */}
+      <nav
+        className="w-[82px] shrink-0 bg-[var(--md-sys-color-surface-container)] flex flex-col items-center py-4 justify-between select-none z-10"
+        style={{ boxShadow: "4px 0 20px -8px rgba(0,0,0,0.18)" }}
+      >
         <div className="flex flex-col items-center gap-5 w-full">
           {/* Brand Avatar Icon */}
           <img
@@ -170,15 +213,18 @@ export const App: React.FC = () => {
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
-        {/* Top API Console Header Bar */}
-        <header className="px-6 py-3.5 bg-[var(--md-sys-color-surface-container)]/75 border-b border-[var(--md-sys-color-outline-variant)]/50 flex items-center justify-between gap-4 shrink-0">
+        {/* Borderless Tonal Header Bar with One-Click Theme Switcher */}
+        <header
+          className="px-6 py-3.5 bg-[var(--md-sys-color-surface-container)]/85 flex items-center justify-between gap-4 shrink-0 z-[5]"
+          style={{ boxShadow: "0 4px 18px -6px rgba(0,0,0,0.14)" }}
+        >
           <div className="flex items-center gap-3 min-w-0">
             <div className="min-w-0">
               <div className="flex items-center gap-2.5 flex-wrap">
                 <h1 className="text-[17px] font-bold tracking-tight text-[var(--md-sys-color-on-surface)]">
                   Human Token Tracker
                 </h1>
-                <span className="text-[11px] font-mono-num px-2 py-0.5 rounded-full bg-[var(--md-sys-color-surface-container-highest)] text-[var(--md-sys-color-on-surface-variant)]">
+                <span className="text-[11px] font-mono-num px-2 py-0.5 rounded-full bg-[var(--md-sys-color-surface-container-high)] text-[var(--md-sys-color-on-surface-variant)]">
                   homo-sapiens-1.0
                 </span>
                 <span
@@ -206,8 +252,30 @@ export const App: React.FC = () => {
             </div>
           </div>
 
-          {/* Quick Controls */}
+          {/* One-Click Theme Switcher + Quick Controls */}
           <div className="flex items-center gap-2 shrink-0">
+            <div
+              className="hidden sm:inline-flex p-1 rounded-full bg-[var(--md-sys-color-surface-container-high)] gap-0.5"
+              title="一键切换外观主题"
+            >
+              {THEME_OPTIONS.map((opt) => {
+                const active = activeTheme === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    onClick={() => switchTheme(opt.id)}
+                    className={`m3-btn px-2.5 py-1 text-[11px] ${
+                      active
+                        ? "bg-[var(--md-sys-color-primary)] text-[var(--md-sys-color-on-primary)] font-semibold"
+                        : "text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-on-surface)]"
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
+
             <button
               onClick={toggleThemeMode}
               title={isLight ? "切换为深色模式" : "切换为浅色模式"}
@@ -339,8 +407,11 @@ export const App: React.FC = () => {
               {/* Row 5: Compact Live Telemetry Stream */}
               <TelemetryLog logs={snapshot.logs} compact />
 
-              {/* Deadpan Footer Diagnosis */}
-              <footer className="px-4 py-2.5 rounded-2xl bg-[var(--md-sys-color-surface-container-low)] border border-[var(--md-sys-color-outline-variant)]/50 flex items-center justify-between gap-3 text-xs">
+              {/* Deadpan Footer Diagnosis (Borderless + Soft Shadow) */}
+              <footer
+                className="px-4 py-2.5 rounded-[var(--card-radius)] bg-[var(--md-sys-color-surface-container-low)] flex items-center justify-between gap-3 text-xs"
+                style={{ boxShadow: "var(--card-shadow)" }}
+              >
                 <div className="flex items-center gap-2 min-w-0">
                   <MaterialIcon
                     name="shield"
@@ -367,12 +438,54 @@ export const App: React.FC = () => {
           )}
 
           {tab === "reset" && (
-            <ResetQuotaPage snapshot={snapshot} onResetQuotas={onResetQuotas} />
+            <ResetQuotaPage
+              snapshot={snapshot}
+              onResetQuotas={onResetQuotas}
+              onAfterReset={handleAfterQuotaReset}
+            />
           )}
 
           {tab === "stream" && <TelemetryLog logs={snapshot.logs} />}
         </main>
       </div>
+
+      {/* Claude Theme Reset Easter Egg: Bottom-Right Incoming Email Toast */}
+      {claudeMailOpen && (
+        <div
+          className="fixed bottom-5 right-5 z-50 w-[356px] rounded-2xl bg-[var(--md-sys-color-surface-container)] p-4 animate-mail-pop"
+          style={{ boxShadow: "0 18px 44px -8px rgba(0, 0, 0, 0.48), 0 4px 16px -2px rgba(218, 119, 87, 0.25)" }}
+          role="alert"
+        >
+          <div className="flex items-start gap-3">
+            <div className="w-10 h-10 rounded-xl bg-[var(--md-sys-color-error-container)] text-[var(--md-sys-color-on-error-container)] flex items-center justify-center shrink-0">
+              <MaterialIcon name="mail" size={20} />
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-semibold text-[var(--md-sys-color-primary)] truncate">
+                  Anthropic Trust & Safety
+                </span>
+                <span className="text-[10px] font-mono-num text-[var(--md-sys-color-on-surface-variant)] shrink-0">
+                  Just now
+                </span>
+              </div>
+              <div className="text-[11px] font-mono-num text-[var(--md-sys-color-on-surface-variant)] truncate">
+                noreply@mail.anthropic.com
+              </div>
+              <p className="mt-1.5 text-sm font-semibold text-[var(--md-sys-color-error)] leading-snug">
+                your account has been suspended...
+              </p>
+            </div>
+            <button
+              onClick={() => setClaudeMailOpen(false)}
+              className="m3-btn w-7 h-7 rounded-full hover:bg-[var(--md-sys-color-surface-container-highest)] text-[var(--md-sys-color-on-surface-variant)] shrink-0"
+              aria-label="关闭通知"
+            >
+              <MaterialIcon name="close" size={15} />
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Modals & Side Sheet */}
       <SettingsSheet

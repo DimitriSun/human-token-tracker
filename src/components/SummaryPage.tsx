@@ -169,7 +169,7 @@ export const SummaryPage: React.FC<SummaryPageProps> = ({
         </div>
 
         {/* Buffered Heatmap Readout */}
-        <div className="h-6 px-3 rounded-full bg-[var(--md-sys-color-surface-container-lowest)] border border-[var(--md-sys-color-outline-variant)]/40 flex items-center justify-between text-[11px] font-mono-num">
+        <div className="h-6 px-3 rounded-full bg-[var(--md-sys-color-surface-container-highest)]/70 flex items-center justify-between text-[11px] font-mono-num">
           {hoveredCell ? (
             <>
               <span className="font-semibold text-[var(--md-sys-color-on-surface)]">
@@ -287,7 +287,7 @@ export const SummaryPage: React.FC<SummaryPageProps> = ({
         </div>
 
         {/* Buffered Hover Bar Readout */}
-        <div className="h-6 px-3 rounded-full bg-[var(--md-sys-color-surface-container-lowest)] border border-[var(--md-sys-color-outline-variant)]/40 flex items-center justify-between text-[11px] font-mono-num">
+        <div className="h-6 px-3 rounded-full bg-[var(--md-sys-color-surface-container-highest)]/70 flex items-center justify-between text-[11px] font-mono-num">
           {hoveredBar ? (
             <>
               <span className="font-semibold text-[var(--md-sys-color-on-surface)]">
@@ -377,8 +377,8 @@ export const SummaryPage: React.FC<SummaryPageProps> = ({
         </div>
 
         {/* Clean Summary Table (most recent first) */}
-        <div className="rounded-2xl overflow-hidden border border-[var(--md-sys-color-outline-variant)]/50 bg-[var(--md-sys-color-surface-container-lowest)]">
-          <div className="grid grid-cols-6 px-3.5 py-2 text-[10.5px] font-mono-num text-[var(--md-sys-color-on-surface-variant)] border-b border-[var(--md-sys-color-outline-variant)]/40">
+        <div className="rounded-2xl overflow-hidden bg-[var(--md-sys-color-surface-container-lowest)]">
+          <div className="grid grid-cols-6 px-3.5 py-2 text-[10.5px] font-mono-num text-[var(--md-sys-color-on-surface-variant)] bg-[var(--md-sys-color-surface-container-high)]/60">
             <span>周期</span>
             <span className="text-right">INPUT</span>
             <span className="text-right">CACHED</span>
@@ -386,7 +386,7 @@ export const SummaryPage: React.FC<SummaryPageProps> = ({
             <span className="text-right">TOTAL</span>
             <span className="text-right">EST. COST</span>
           </div>
-          <div className="max-h-48 overflow-y-auto divide-y divide-[var(--md-sys-color-outline-variant)]/30">
+          <div className="max-h-48 overflow-y-auto divide-y divide-[var(--md-sys-color-outline-variant)]/20">
             {[...periods].reverse().map((p) => {
               const est = estimateCostUsd(
                 {

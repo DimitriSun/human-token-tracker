@@ -44,7 +44,7 @@ const HudPill: React.FC = () => {
       onDoubleClick={() => openMainWindow()}
       className="w-screen h-screen p-1 flex items-center justify-center cursor-grab active:cursor-grabbing"
     >
-      <div className="relative w-full h-10 rounded-full bg-[var(--md-sys-color-surface-container-high)]/95 border border-[var(--md-sys-color-outline-variant)] shadow-lg px-3 flex items-center justify-between gap-2 overflow-hidden">
+      <div className="relative w-full h-10 rounded-full bg-[var(--md-sys-color-surface-container-high)]/95 hud-pill-shadow px-3 flex items-center justify-between gap-2 overflow-hidden">
         {/* Status Indicator + Drag Grip */}
         <div className="flex items-center gap-1.5 shrink-0">
           <span

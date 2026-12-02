@@ -7,11 +7,13 @@ import { RollingNumber } from "./RollingNumber";
 interface ResetQuotaPageProps {
   snapshot: DashboardSnapshot;
   onResetQuotas: (reset5h: boolean, resetWeek: boolean) => Promise<unknown>;
+  onAfterReset?: () => void;
 }
 
 export const ResetQuotaPage: React.FC<ResetQuotaPageProps> = ({
   snapshot,
   onResetQuotas,
+  onAfterReset,
 }) => {
   const [flashDone, setFlashDone] = useState(false);
   const { quota_5h, quota_week, settings } = snapshot;
@@ -21,6 +23,7 @@ export const ResetQuotaPage: React.FC<ResetQuotaPageProps> = ({
     await onResetQuotas(true, true);
     setFlashDone(true);
     window.setTimeout(() => setFlashDone(false), 2200);
+    onAfterReset?.();
   };
 
   return (
@@ -72,20 +75,21 @@ export const ResetQuotaPage: React.FC<ResetQuotaPageProps> = ({
         </div>
       </div>
 
-      {/* Center Single Hero Reset Button */}
+      {/* Center Single Hero Reset Button (Borderless + Soft Glow Shadow) */}
       <div className="flex-1 flex flex-col items-center justify-center gap-5">
         <button
           type="button"
           onClick={handleResetAll}
-          className="m3-btn group relative w-52 h-52 rounded-full flex flex-col items-center justify-center gap-2.5 bg-[var(--md-sys-color-primary-container)] text-[var(--md-sys-color-on-primary-container)] border-2 border-[var(--md-sys-color-primary)]/50 shadow-2xl hover:scale-[1.03] active:scale-[0.95] transition-all duration-300"
+          className="m3-btn group relative w-52 h-52 rounded-full flex flex-col items-center justify-center gap-2.5 bg-[var(--md-sys-color-surface-container-low)] text-[var(--md-sys-color-on-surface)] hover:scale-[1.03] active:scale-[0.95] transition-all duration-300"
+          style={{ boxShadow: "var(--card-shadow-hover)" }}
         >
-          <div className="w-14 h-14 rounded-full bg-[var(--md-sys-color-primary)] text-[var(--md-sys-color-on-primary)] flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:-rotate-45">
+          <div className="w-16 h-16 rounded-full bg-[var(--md-sys-color-primary)] text-[var(--md-sys-color-on-primary)] flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:-rotate-45">
             <MaterialIcon name={flashDone ? "check" : "refresh"} size={30} />
           </div>
           <span className="text-base font-bold tracking-tight">
             {flashDone ? "额度已满血重置" : "重置额度"}
           </span>
-          <span className="text-[11px] font-mono-num opacity-80">
+          <span className="text-[11px] font-mono-num text-[var(--md-sys-color-on-surface-variant)]">
             5h Limit + Week Limit
           </span>
         </button>
@@ -95,11 +99,14 @@ export const ResetQuotaPage: React.FC<ResetQuotaPageProps> = ({
         </p>
       </div>
 
-      {/* Bottom Quote Only (no attribution) */}
-      <div className="rounded-[24px] py-5 px-6 bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-primary)]/25 text-center">
+      {/* Bottom Quote Only (borderless tonal container) */}
+      <div
+        className="rounded-[var(--card-radius)] py-5 px-6 bg-[var(--md-sys-color-surface-container-low)] text-center"
+        style={{ boxShadow: "var(--card-shadow)" }}
+      >
         <div
           className="text-lg md:text-xl font-bold tracking-tight"
-          style={{ color: "var(--md-sys-color-primary)" }}
+          style={{ color: "var(--md-sys-color-primary)", fontFamily: "var(--font-display)" }}
         >
           The Power Of The Tibo, In The Palm Of My Hand
         </div>

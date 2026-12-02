@@ -42,7 +42,7 @@ impl Default for AppSettings {
             custom_pricing_models: Vec::new(),
             quota_5h_reset_ts: 0,
             quota_week_reset_ts: 0,
-            theme_seed: "cyan".to_string(),
+            theme_seed: "antigravity".to_string(),
             theme_mode: "dark".to_string(),
             hud_visible: true,
             hud_click_through: false,

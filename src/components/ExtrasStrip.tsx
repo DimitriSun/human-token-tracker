@@ -54,7 +54,8 @@ export const ExtrasStrip: React.FC<ExtrasStripProps> = ({ snapshot }) => {
         <div
           key={p.label}
           title={p.hint}
-          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--md-sys-color-surface-container)] border border-[var(--md-sys-color-outline-variant)]/70 text-xs transition-transform duration-200 hover:-translate-y-0.5"
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--md-sys-color-surface-container-low)] text-xs transition-transform duration-200 hover:-translate-y-0.5"
+          style={{ boxShadow: "var(--card-shadow)" }}
         >
           <MaterialIcon name={p.icon} size={14} className="opacity-90" />
           <span className="text-[var(--md-sys-color-on-surface-variant)]">{p.label}</span>

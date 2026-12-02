@@ -33,17 +33,15 @@ export const RateLimitBanner: React.FC<RateLimitBannerProps> = ({
 
   return (
     <div
-      className="animate-m3-enter rounded-[20px] px-4 py-3 flex items-center justify-between gap-3 border"
+      className="animate-m3-enter rounded-[20px] px-4 py-3 flex items-center justify-between gap-3"
       style={{
         backgroundColor: isError
-          ? "color-mix(in srgb, var(--md-sys-color-error-container) 78%, var(--md-sys-color-surface))"
-          : "color-mix(in srgb, var(--md-sys-color-warning-container) 75%, var(--md-sys-color-surface))",
-        borderColor: isError
-          ? "color-mix(in srgb, var(--md-sys-color-error) 45%, transparent)"
-          : "color-mix(in srgb, var(--md-sys-color-warning) 45%, transparent)",
+          ? "color-mix(in srgb, var(--md-sys-color-error-container) 82%, var(--md-sys-color-surface))"
+          : "color-mix(in srgb, var(--md-sys-color-warning-container) 80%, var(--md-sys-color-surface))",
         color: isError
           ? "var(--md-sys-color-on-error-container)"
           : "var(--md-sys-color-on-warning-container)",
+        boxShadow: "var(--card-shadow)",
       }}
     >
       <div className="flex items-start gap-3 min-w-0">

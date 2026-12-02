@@ -1,5 +1,11 @@
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/newsreader";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+@import "@fontsource/ibm-plex-mono/700.css";
 @import "tailwindcss";
 @import "./m3-tokens.css";
 
@@ -10,6 +16,10 @@
     margin: 0;
     padding: 0;
   }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
 }
 
 .font-mono-num {
@@ -17,26 +27,31 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* M3 Surface Cards with GPU-only spring lift */
+/* Experimental Borderless Cards: Tonal Surface Contrast + Soft Ambient Shadows (Zero Card Stroke) */
 .m3-card {
   background-color: var(--md-sys-color-surface-container-low);
-  border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 68%, transparent);
-  border-radius: 22px;
+  border: none;
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
   transition:
     transform var(--m3-dur-default) var(--m3-spring-spatial-default),
     background-color var(--m3-dur-fast) var(--m3-spring-effects),
-    border-color var(--m3-dur-fast) var(--m3-spring-effects);
+    box-shadow var(--m3-dur-fast) var(--m3-spring-effects);
   will-change: transform;
 }
 
 .m3-card-interactive:hover {
   background-color: var(--md-sys-color-surface-container);
-  border-color: color-mix(in srgb, var(--md-sys-color-primary) 35%, var(--md-sys-color-outline-variant));
+  box-shadow: var(--card-shadow-hover);
   transform: translateY(-2px);
 }
 
 .m3-card-interactive:active {
   transform: translateY(0px) scale(0.992);
+}
+
+.hud-pill-shadow {
+  box-shadow: var(--hud-shadow);
 }
 
 /* M3 Pill Button with State Layer */
@@ -53,7 +68,7 @@
   transition:
     transform var(--m3-dur-fast) var(--m3-spring-spatial-fast),
     background-color var(--m3-dur-fast) var(--m3-spring-effects),
-    border-color var(--m3-dur-fast) var(--m3-spring-effects);
+    box-shadow var(--m3-dur-fast) var(--m3-spring-effects);
 }
 
 .m3-btn:active {
@@ -63,6 +78,7 @@
 .m3-btn-filled {
   background-color: var(--md-sys-color-primary);
   color: var(--md-sys-color-on-primary);
+  box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--md-sys-color-primary) 45%, transparent);
 }
 .m3-btn-filled:hover {
   filter: brightness(1.06);
@@ -73,17 +89,16 @@
   color: var(--md-sys-color-on-primary-container);
 }
 .m3-btn-tonal:hover {
-  filter: brightness(1.12);
+  filter: brightness(1.08);
 }
 
 .m3-btn-outlined {
-  background-color: transparent;
+  background-color: var(--md-sys-color-surface-container-high);
   color: var(--md-sys-color-on-surface);
-  border: 1px solid var(--md-sys-color-outline-variant);
+  border: none;
 }
 .m3-btn-outlined:hover {
-  background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
-  border-color: var(--md-sys-color-outline);
+  background-color: var(--md-sys-color-surface-container-highest);
 }
 
 /* Expressive Stagger Entrance */
@@ -100,6 +115,21 @@
 
 .animate-m3-enter {
   animation: m3-enter var(--m3-dur-slow) var(--m3-spring-spatial-default) both;
+}
+
+@keyframes mail-slide-in {
+  from {
+    opacity: 0;
+    transform: translate3d(24px, 28px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-mail-pop {
+  animation: mail-slide-in 420ms var(--m3-spring-spatial-default) both;
 }
 
 @keyframes m3-pulse-dot {
@@ -134,7 +164,7 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 255, 255, 0.28),
+    rgba(255, 255, 255, 0.25),
     transparent
   );
   animation: m3-bar-sheen 2.8s ease-in-out infinite;
@@ -143,11 +173,12 @@
 
 :root[data-power-save="true"] .animate-m3-enter,
 :root[data-power-save="true"] .animate-m3-pulse,
+:root[data-power-save="true"] .animate-mail-pop,
 :root[data-power-save="true"] .m3-progress-sheen::after {
   animation: none !important;
 }
 
-/* Custom thin dark scrollbars */
+/* Custom thin scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;

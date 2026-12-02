@@ -17,9 +17,15 @@ export function useTelemetry() {
   // Track last saved theme values so periodic 1s telemetry ticks never stomp on live theme previews!
   const lastThemeKeyRef = useRef<string>("");
 
+  const normalizeTheme = (seed?: string) => {
+    if (seed === "codex" || seed === "emerald") return "codex";
+    if (seed === "claude" || seed === "amber") return "claude";
+    return "antigravity";
+  };
+
   const applyThemeAttributes = useCallback((settings: AppSettings, force = false) => {
     const mode = settings.theme_mode === "light" ? "light" : "dark";
-    const seed = settings.theme_seed || "cyan";
+    const seed = normalizeTheme(settings.theme_seed);
     const power = settings.power_save_motion ? "true" : "false";
     const key = `${mode}|${seed}|${power}`;
 
