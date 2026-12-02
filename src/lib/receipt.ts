@@ -9,6 +9,14 @@ import {
 } from "./format";
 
 const DARK_ACCENTS: Record<ThemeSeed, { primary: string; secondary: string; tertiary: string; bgOuter: string; bgCard: string; bgTile: string }> = {
+  default: {
+    primary: "#6ae2f5",
+    secondary: "#a8cde8",
+    tertiary: "#d4baff",
+    bgOuter: "#121216",
+    bgCard: "#191920",
+    bgTile: "#21212b",
+  },
   codex: {
     primary: "#10a37f",
     secondary: "#60a5fa",
@@ -36,6 +44,14 @@ const DARK_ACCENTS: Record<ThemeSeed, { primary: string; secondary: string; tert
 };
 
 const LIGHT_ACCENTS: Record<ThemeSeed, { primary: string; secondary: string; tertiary: string; bgOuter: string; bgCard: string; bgTile: string }> = {
+  default: {
+    primary: "#006876",
+    secondary: "#2b6285",
+    tertiary: "#674ea7",
+    bgOuter: "#eff2f8",
+    bgCard: "#ffffff",
+    bgTile: "#f4f6fb",
+  },
   codex: {
     primary: "#0d8c6d",
     secondary: "#2563eb",
@@ -65,7 +81,8 @@ const LIGHT_ACCENTS: Record<ThemeSeed, { primary: string; secondary: string; ter
 function resolveTheme(seed?: string): ThemeSeed {
   if (seed === "codex" || seed === "emerald") return "codex";
   if (seed === "claude" || seed === "amber") return "claude";
-  return "antigravity";
+  if (seed === "antigravity" || seed === "blue") return "antigravity";
+  return "default";
 }
 
 function roundRectPath(

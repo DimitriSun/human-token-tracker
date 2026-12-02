@@ -20,7 +20,8 @@ export function useTelemetry() {
   const normalizeTheme = (seed?: string) => {
     if (seed === "codex" || seed === "emerald") return "codex";
     if (seed === "claude" || seed === "amber") return "claude";
-    return "antigravity";
+    if (seed === "antigravity" || seed === "blue") return "antigravity";
+    return "default";
   };
 
   const applyThemeAttributes = useCallback((settings: AppSettings, force = false) => {

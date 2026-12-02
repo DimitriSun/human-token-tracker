@@ -27,78 +27,79 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Experimental Borderless Cards: Tonal Surface Contrast + Soft Ambient Shadows (Zero Card Stroke) */
-.m3-card {
-  background-color: var(--md-sys-color-surface-container-low);
-  border: none;
-  border-radius: var(--card-radius);
-  box-shadow: var(--card-shadow);
-  transition:
-    transform var(--m3-dur-default) var(--m3-spring-spatial-default),
-    background-color var(--m3-dur-fast) var(--m3-spring-effects),
-    box-shadow var(--m3-dur-fast) var(--m3-spring-effects);
-  will-change: transform;
-}
+/* Put component classes in @layer components so Tailwind utilities (justify-between, rounded-2xl, text-left) never get overridden */
+@layer components {
+  .m3-card {
+    background-color: var(--md-sys-color-surface-container-low);
+    border: none;
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    transition:
+      transform var(--m3-dur-default) var(--m3-spring-spatial-default),
+      background-color var(--m3-dur-fast) var(--m3-spring-effects),
+      box-shadow var(--m3-dur-fast) var(--m3-spring-effects);
+    will-change: transform;
+  }
 
-.m3-card-interactive:hover {
-  background-color: var(--md-sys-color-surface-container);
-  box-shadow: var(--card-shadow-hover);
-  transform: translateY(-2px);
-}
+  .m3-card-interactive:hover {
+    background-color: var(--md-sys-color-surface-container);
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-2px);
+  }
 
-.m3-card-interactive:active {
-  transform: translateY(0px) scale(0.992);
-}
+  .m3-card-interactive:active {
+    transform: translateY(0px) scale(0.992);
+  }
 
-.hud-pill-shadow {
-  box-shadow: var(--hud-shadow);
-}
+  .hud-pill-shadow {
+    box-shadow: var(--hud-shadow);
+  }
 
-/* M3 Pill Button with State Layer */
-.m3-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border-radius: 9999px;
-  font-weight: 500;
-  cursor: pointer;
-  user-select: none;
-  transition:
-    transform var(--m3-dur-fast) var(--m3-spring-spatial-fast),
-    background-color var(--m3-dur-fast) var(--m3-spring-effects),
-    box-shadow var(--m3-dur-fast) var(--m3-spring-effects);
-}
+  .m3-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 9999px;
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      transform var(--m3-dur-fast) var(--m3-spring-spatial-fast),
+      background-color var(--m3-dur-fast) var(--m3-spring-effects),
+      box-shadow var(--m3-dur-fast) var(--m3-spring-effects);
+  }
 
-.m3-btn:active {
-  transform: scale(0.96);
-}
+  .m3-btn:active {
+    transform: scale(0.96);
+  }
 
-.m3-btn-filled {
-  background-color: var(--md-sys-color-primary);
-  color: var(--md-sys-color-on-primary);
-  box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--md-sys-color-primary) 45%, transparent);
-}
-.m3-btn-filled:hover {
-  filter: brightness(1.06);
-}
+  .m3-btn-filled {
+    background-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--md-sys-color-primary) 45%, transparent);
+  }
+  .m3-btn-filled:hover {
+    filter: brightness(1.06);
+  }
 
-.m3-btn-tonal {
-  background-color: var(--md-sys-color-primary-container);
-  color: var(--md-sys-color-on-primary-container);
-}
-.m3-btn-tonal:hover {
-  filter: brightness(1.08);
-}
+  .m3-btn-tonal {
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+  }
+  .m3-btn-tonal:hover {
+    filter: brightness(1.08);
+  }
 
-.m3-btn-outlined {
-  background-color: var(--md-sys-color-surface-container-high);
-  color: var(--md-sys-color-on-surface);
-  border: none;
-}
-.m3-btn-outlined:hover {
-  background-color: var(--md-sys-color-surface-container-highest);
+  .m3-btn-outlined {
+    background-color: var(--md-sys-color-surface-container-high);
+    color: var(--md-sys-color-on-surface);
+    border: none;
+  }
+  .m3-btn-outlined:hover {
+    background-color: var(--md-sys-color-surface-container-highest);
+  }
 }
 
 /* Expressive Stagger Entrance */

@@ -1,4 +1,4 @@
-export type ThemeSeed = "codex" | "claude" | "antigravity";
+export type ThemeSeed = "default" | "codex" | "claude" | "antigravity";
 export type ThemeMode = "dark" | "light";
 export type PricingModelId = string;
 export type WeekMode = "rolling" | "calendar";

@@ -69,9 +69,106 @@
   --m3-dur-slow: 620ms;
 }
 
+/* ==================== 0. DEFAULT THEME (Cyan M3 · Inter + JetBrains Mono) ==================== */
+:root[data-seed="default"],
+:root[data-seed="cyan"] {
+  --font-sans: "Inter Variable", "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Inter Variable", "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "Cascadia Mono", Consolas, monospace;
+  --card-radius: 22px;
+
+  --md-sys-color-surface: #121216;
+  --md-sys-color-surface-dim: #0d0d11;
+  --md-sys-color-surface-container-lowest: #0e0e13;
+  --md-sys-color-surface-container-low: #191920;
+  --md-sys-color-surface-container: #202029;
+  --md-sys-color-surface-container-high: #292934;
+  --md-sys-color-surface-container-highest: #343442;
+  --md-sys-color-surface-bright: #3c3c4c;
+
+  --md-sys-color-on-surface: #e6e3ec;
+  --md-sys-color-on-surface-variant: #a6a2b3;
+  --md-sys-color-outline: #797587;
+  --md-sys-color-outline-variant: #373644;
+
+  --md-sys-color-primary: #6ae2f5;
+  --md-sys-color-on-primary: #00363e;
+  --md-sys-color-primary-container: #004e59;
+  --md-sys-color-on-primary-container: #b7f1ff;
+
+  --md-sys-color-secondary: #a8cde8;
+  --md-sys-color-secondary-container: #1f3c52;
+  --md-sys-color-on-secondary-container: #d3eaff;
+
+  --md-sys-color-tertiary: #d4baff;
+  --md-sys-color-tertiary-container: #4a3573;
+  --md-sys-color-on-tertiary-container: #eddcff;
+
+  --md-sys-color-error: #ffb4ab;
+  --md-sys-color-on-error: #690005;
+  --md-sys-color-error-container: #93000a;
+  --md-sys-color-on-error-container: #ffdad6;
+
+  --md-sys-color-warning: #ffcf70;
+  --md-sys-color-warning-container: #4d3500;
+  --md-sys-color-on-warning-container: #ffdf9e;
+
+  --md-sys-color-success: #7ee2a8;
+  --md-sys-color-success-container: #0c3d24;
+
+  --card-shadow: 0 8px 24px -6px rgba(4, 6, 12, 0.56), 0 2px 12px -4px rgba(106, 226, 245, 0.12);
+  --card-shadow-hover: 0 14px 32px -6px rgba(4, 6, 12, 0.72), 0 4px 18px -4px rgba(106, 226, 245, 0.22);
+  --hud-shadow: 0 10px 28px -6px rgba(4, 6, 12, 0.72), 0 0 16px -4px rgba(106, 226, 245, 0.22);
+}
+
+:root[data-theme="light"][data-seed="default"],
+:root[data-theme="light"][data-seed="cyan"] {
+  --md-sys-color-surface: #eff2f8;
+  --md-sys-color-surface-dim: #dfe4ee;
+  --md-sys-color-surface-container-lowest: #f5f7fc;
+  --md-sys-color-surface-container-low: #ffffff;
+  --md-sys-color-surface-container: #f7f9fd;
+  --md-sys-color-surface-container-high: #e6ebf4;
+  --md-sys-color-surface-container-highest: #dae1ee;
+  --md-sys-color-surface-bright: #ffffff;
+
+  --md-sys-color-on-surface: #181a21;
+  --md-sys-color-on-surface-variant: #565a6b;
+  --md-sys-color-outline: #797e91;
+  --md-sys-color-outline-variant: #cfd4e2;
+
+  --md-sys-color-primary: #006876;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #b5effc;
+  --md-sys-color-on-primary-container: #00363e;
+
+  --md-sys-color-secondary: #2b6285;
+  --md-sys-color-secondary-container: #d3eaff;
+  --md-sys-color-on-secondary-container: #0d324c;
+
+  --md-sys-color-tertiary: #674ea7;
+  --md-sys-color-tertiary-container: #ebddff;
+  --md-sys-color-on-tertiary-container: #2e1760;
+
+  --md-sys-color-error: #ba1a1a;
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #ffdad6;
+  --md-sys-color-on-error-container: #5c0005;
+
+  --md-sys-color-warning: #a66900;
+  --md-sys-color-warning-container: #ffefc7;
+  --md-sys-color-on-warning-container: #4d2e00;
+
+  --md-sys-color-success: #0d7a45;
+  --md-sys-color-success-container: #d3f7e2;
+
+  --card-shadow: 0 8px 22px -6px rgba(0, 104, 118, 0.10), 0 2px 8px -2px rgba(15, 23, 42, 0.05);
+  --card-shadow-hover: 0 14px 30px -6px rgba(0, 104, 118, 0.17), 0 4px 12px -2px rgba(15, 23, 42, 0.08);
+  --hud-shadow: 0 12px 26px -6px rgba(0, 104, 118, 0.18);
+}
+
 /* ==================== 1. ANTIGRAVITY THEME (Futuristic Space Grotesk) ==================== */
 :root[data-seed="antigravity"],
-:root[data-seed="cyan"],
 :root[data-seed="blue"] {
   --font-sans: "Space Grotesk Variable", "Inter Variable", "Microsoft YaHei UI", sans-serif;
   --font-display: "Space Grotesk Variable", "Inter Variable", "Microsoft YaHei UI", sans-serif;
@@ -80,7 +177,6 @@
 }
 
 :root[data-theme="light"][data-seed="antigravity"],
-:root[data-theme="light"][data-seed="cyan"],
 :root[data-theme="light"][data-seed="blue"] {
   --md-sys-color-surface: #eef2fa;
   --md-sys-color-surface-dim: #dfe6f4;

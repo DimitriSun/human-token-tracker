@@ -26,22 +26,29 @@ const THEMES: {
   fontSample: string;
 }[] = [
   {
+    id: "default",
+    label: "默认外观",
+    desc: "Inter + JetBrains Mono · 青蓝 M3",
+    swatch: "#6ae2f5",
+    fontSample: "Default",
+  },
+  {
     id: "codex",
-    label: "Codex",
+    label: "Codex 外观",
     desc: "IBM Plex Mono · 极简工程暗黑/高亮",
     swatch: "#10a37f",
     fontSample: "0xCODEX",
   },
   {
     id: "claude",
-    label: "Claude",
+    label: "Claude 外观",
     desc: "Newsreader 衬线 · 暖陶土与羊皮纸",
     swatch: "#d97757",
     fontSample: "Editorial",
   },
   {
     id: "antigravity",
-    label: "Antigravity",
+    label: "Antigravity 外观",
     desc: "Space Grotesk · 未来深空光晕",
     swatch: "#6ea8fe",
     fontSample: "AGY 2.0",
@@ -51,7 +58,8 @@ const THEMES: {
 function normalizeSeed(seed?: string): ThemeSeed {
   if (seed === "codex" || seed === "emerald") return "codex";
   if (seed === "claude" || seed === "amber") return "claude";
-  return "antigravity";
+  if (seed === "antigravity" || seed === "blue") return "antigravity";
+  return "default";
 }
 
 export const SettingsSheet: React.FC<SettingsSheetProps> = ({
@@ -208,7 +216,7 @@ export const SettingsSheet: React.FC<SettingsSheetProps> = ({
             </div>
 
             {/* AI Workspace Themes */}
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               {THEMES.map((t) => {
                 const active = normalizeSeed(draft.theme_seed) === t.id;
                 return (
@@ -231,12 +239,12 @@ export const SettingsSheet: React.FC<SettingsSheetProps> = ({
                         className="w-3.5 h-3.5 rounded-full shrink-0"
                         style={{ backgroundColor: t.swatch }}
                       />
-                      <div className="min-w-0">
-                        <div className="text-xs font-semibold">{t.label} 外观</div>
-                        <div className="text-[11px] opacity-75 truncate">{t.desc}</div>
+                      <div className="min-w-0 text-left">
+                        <div className="text-xs font-semibold leading-snug">{t.label}</div>
+                        <div className="text-[11px] opacity-75 truncate mt-0.5">{t.desc}</div>
                       </div>
                     </div>
-                    <span className="text-[11px] font-mono-num opacity-80 shrink-0">
+                    <span className="text-[11px] font-mono-num opacity-80 shrink-0 pl-2">
                       {t.fontSample}
                     </span>
                   </button>

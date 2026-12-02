@@ -167,9 +167,10 @@ fn setup_tray(app: &AppHandle, shared_arc: Arc<Mutex<TrackerState>>) -> tauri::R
     let quit_i = MenuItem::with_id(app, "quit", "退出 Human Token Tracker", true, None::<&str>)?;
     let menu = Menu::with_items(app, &[&show_i, &hud_i, &pause_i, &quit_i])?;
 
+    let tray_icon = tauri::include_image!("icons/128x128.png");
     let arc_menu = shared_arc.clone();
     TrayIconBuilder::new()
-        .icon(app.default_window_icon().unwrap().clone())
+        .icon(tray_icon)
         .tooltip("Human Token Tracker · Zero-OCR Telemetry")
         .menu(&menu)
         .show_menu_on_left_click(false)
@@ -256,6 +257,7 @@ pub fn run() {
 
             // Hide main window to tray on close (keeps background tracking alive at ~0% UI cost)
             if let Some(main_win) = app.get_webview_window("main") {
+                let _ = main_win.set_icon(tauri::include_image!("icons/128x128.png"));
                 let win_clone = main_win.clone();
                 main_win.on_window_event(move |event| {
                     if let WindowEvent::CloseRequested { api, .. } = event {

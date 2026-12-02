@@ -19,16 +19,11 @@ import appIconUrl from "./assets/app-icon.png";
 
 type NavTab = "overview" | "summary" | "reset" | "stream";
 
-const THEME_OPTIONS: { id: ThemeSeed; label: string }[] = [
-  { id: "codex", label: "Codex" },
-  { id: "claude", label: "Claude" },
-  { id: "antigravity", label: "Antigravity" },
-];
-
 function resolveSeed(seed?: string): ThemeSeed {
   if (seed === "codex" || seed === "emerald") return "codex";
   if (seed === "claude" || seed === "amber") return "claude";
-  return "antigravity";
+  if (seed === "antigravity" || seed === "blue") return "antigravity";
+  return "default";
 }
 
 export const App: React.FC = () => {
@@ -110,10 +105,6 @@ export const App: React.FC = () => {
   const toggleThemeMode = () => {
     const nextMode = isLight ? "dark" : "light";
     saveSettings({ ...settings, theme_mode: nextMode });
-  };
-
-  const switchTheme = (nextTheme: ThemeSeed) => {
-    saveSettings({ ...settings, theme_seed: nextTheme });
   };
 
   const handleAfterQuotaReset = () => {
@@ -252,30 +243,8 @@ export const App: React.FC = () => {
             </div>
           </div>
 
-          {/* One-Click Theme Switcher + Quick Controls */}
+          {/* Quick Controls */}
           <div className="flex items-center gap-2 shrink-0">
-            <div
-              className="hidden sm:inline-flex p-1 rounded-full bg-[var(--md-sys-color-surface-container-high)] gap-0.5"
-              title="一键切换外观主题"
-            >
-              {THEME_OPTIONS.map((opt) => {
-                const active = activeTheme === opt.id;
-                return (
-                  <button
-                    key={opt.id}
-                    onClick={() => switchTheme(opt.id)}
-                    className={`m3-btn px-2.5 py-1 text-[11px] ${
-                      active
-                        ? "bg-[var(--md-sys-color-primary)] text-[var(--md-sys-color-on-primary)] font-semibold"
-                        : "text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-on-surface)]"
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                );
-              })}
-            </div>
-
             <button
               onClick={toggleThemeMode}
               title={isLight ? "切换为深色模式" : "切换为浅色模式"}

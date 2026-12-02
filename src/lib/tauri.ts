@@ -166,7 +166,7 @@ function createPreviewSnapshot(): DashboardSnapshot {
       custom_pricing_models: [],
       quota_5h_reset_ts: 0,
       quota_week_reset_ts: 0,
-      theme_seed: "antigravity",
+      theme_seed: "default",
       theme_mode: "dark",
       hud_visible: true,
       hud_click_through: false,
