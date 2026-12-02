@@ -1,0 +1,164 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+@import "tailwindcss";
+@import "./m3-tokens.css";
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* M3 Surface Cards with GPU-only spring lift */
+.m3-card {
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 68%, transparent);
+  border-radius: 22px;
+  transition:
+    transform var(--m3-dur-default) var(--m3-spring-spatial-default),
+    background-color var(--m3-dur-fast) var(--m3-spring-effects),
+    border-color var(--m3-dur-fast) var(--m3-spring-effects);
+  will-change: transform;
+}
+
+.m3-card-interactive:hover {
+  background-color: var(--md-sys-color-surface-container);
+  border-color: color-mix(in srgb, var(--md-sys-color-primary) 35%, var(--md-sys-color-outline-variant));
+  transform: translateY(-2px);
+}
+
+.m3-card-interactive:active {
+  transform: translateY(0px) scale(0.992);
+}
+
+/* M3 Pill Button with State Layer */
+.m3-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 9999px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform var(--m3-dur-fast) var(--m3-spring-spatial-fast),
+    background-color var(--m3-dur-fast) var(--m3-spring-effects),
+    border-color var(--m3-dur-fast) var(--m3-spring-effects);
+}
+
+.m3-btn:active {
+  transform: scale(0.96);
+}
+
+.m3-btn-filled {
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+.m3-btn-filled:hover {
+  filter: brightness(1.06);
+}
+
+.m3-btn-tonal {
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+.m3-btn-tonal:hover {
+  filter: brightness(1.12);
+}
+
+.m3-btn-outlined {
+  background-color: transparent;
+  color: var(--md-sys-color-on-surface);
+  border: 1px solid var(--md-sys-color-outline-variant);
+}
+.m3-btn-outlined:hover {
+  background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+  border-color: var(--md-sys-color-outline);
+}
+
+/* Expressive Stagger Entrance */
+@keyframes m3-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-m3-enter {
+  animation: m3-enter var(--m3-dur-slow) var(--m3-spring-spatial-default) both;
+}
+
+@keyframes m3-pulse-dot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.76);
+  }
+}
+
+.animate-m3-pulse {
+  animation: m3-pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes m3-bar-sheen {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.m3-progress-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  animation: m3-bar-sheen 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+:root[data-power-save="true"] .animate-m3-enter,
+:root[data-power-save="true"] .animate-m3-pulse,
+:root[data-power-save="true"] .m3-progress-sheen::after {
+  animation: none !important;
+}
+
+/* Custom thin dark scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--md-sys-color-outline-variant);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--md-sys-color-outline);
+}
