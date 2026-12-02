@@ -28,9 +28,13 @@
 3. **本地账本与界面（Tauri v2 + Rust + React）**
    - 统计结果按分钟桶写入 `%LOCALAPPDATA%\HumanTokenTracker\ledger_buckets.jsonl`，支持快速查询 5 小时滚动窗口、周限额及 365 天热力图；主窗口关闭隐藏到托盘后停止前端高频推送。
 
-## 本地运行与构建
+## 下载运行
 
-环境要求：Windows 10/11、Node.js + pnpm、Rust（`x86_64-pc-windows-gnu` 或 `msvc`）。
+前往 [Releases](https://github.com/DimitriSun/human-token-tracker/releases) 下载 `human-token-tracker.exe`，**无需安装 Node.js、Rust 或其他运行库**，Windows 10/11 双击即可运行。
+
+## 从源码构建
+
+仅在自行修改源码或重新打包时需要以下开发环境：Windows 10/11、Node.js + pnpm、Rust（推荐 `x86_64-pc-windows-msvc` 编出单文件 exe）。
 
 ```powershell
 pnpm install
